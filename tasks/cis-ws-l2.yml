@@ -270,6 +270,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure systemd-journal-remote is installed'' raised an error (module or templating) and was skipped;
         continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_systemd_journal_remote_installed | default(true)
+    | bool)
 - name: 'StigForge: refresh package facts after ''Ensure systemd-journal-remote is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -646,6 +648,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall cyrus-imapd Package: Ensure cyrus-imapd is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_cyrus_imapd_removed | default(true) | bool)
 - block:
   - name: 'Uninstall dovecot Package: Ensure dovecot is removed'
     ansible.builtin.package:
@@ -686,6 +689,8 @@
       msg: 'StigForge: ''Ensure LDAP client is not installed: Ensure openldap-clients is removed'' raised an error (module
         or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state
         independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_openldap_clients_removed | default(true) |
+    bool)
 - block:
   - name: Ensure postfix is installed
     ansible.builtin.package:
@@ -795,6 +800,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall telnet-server Package: Ensure telnet-server is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_telnet_server_removed | default(true) | bool)
 - block:
   - name: 'Remove telnet Clients: Ensure telnet is removed'
     ansible.builtin.package:
@@ -842,6 +848,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall tftp-server Package: Ensure tftp-server is removed'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_tftp_server_removed | default(true) | bool)
 - block:
   - name: 'Remove tftp Daemon: Ensure tftp is removed'
     ansible.builtin.package:
@@ -924,6 +931,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Uninstall net-snmp Package: Ensure net-snmp is removed'' raised an error (module or templating) and
         was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_net_snmp_removed | default(true) | bool)
 - block:
   - name: Ensure audit-libs is installed
     ansible.builtin.package:
@@ -951,6 +959,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Ensure audit-libs is installed'' raised an error (module or templating) and was skipped; continuing
         so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_audit_libs_installed | default(true) | bool)
 - name: 'StigForge: refresh package facts after ''Ensure audit-libs is installed'' installed a package'
   ansible.builtin.package_facts:
     manager: auto
@@ -1027,7 +1036,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Enable systemd-journald Service - Enable service systemd-journald'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_service_systemd_journald_enabled | default(true) |
+    bool)
 - block:
   - name: Verify nftables Service is Disabled - Disable service nftables
     block:
@@ -1232,7 +1242,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Disable Avahi Server Software - Disable service avahi-daemon'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_service_avahi_daemon_disabled | default(true) | bool)
 - block:
   - name: Enable cron Service - Enable service crond
     block:
@@ -1403,7 +1413,7 @@
     ansible.builtin.debug:
       msg: 'StigForge: ''Disable Network File System (nfs) - Disable service nfs-server'' raised an error (module or templating)
         and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_special_service_block | default(true) | bool)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_service_nfs_disabled | default(true) | bool)
 - block:
   - name: Enable auditd Service - Enable service auditd
     block:
@@ -5221,7 +5231,7 @@
     ansible.builtin.lineinfile:
       path: /etc/security/pwhistory.conf
       create: true
-      regexp: ''
+      regexp: ^\s*enforce_for_root\s*$
       line: enforce_for_root
       state: present
     when:
@@ -9068,7 +9078,7 @@
     ansible.builtin.lineinfile:
       path: /etc/security/pwquality.conf
       create: true
-      regexp: ''
+      regexp: ^\s*enforce_for_root\s*$
       line: enforce_for_root
       state: present
     when:
@@ -14467,6 +14477,8 @@
       msg: 'StigForge: ''Disable systemd-journal-remote Socket - Collect systemd Socket Units Present in the System'' raised
         an error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting
         system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_socket_systemd_journal_remote_disabled | default(true)
+    | bool)
 - block:
   - name: Disable systemd-journal-remote Socket - Ensure systemd-journal-remote.socket is Masked
     ansible.builtin.systemd:
@@ -14492,6 +14504,8 @@
       msg: 'StigForge: ''Disable systemd-journal-remote Socket - Ensure systemd-journal-remote.socket is Masked'' raised an
         error (module or templating) and was skipped; continuing so later rules still run. OpenSCAP evaluates the resulting
         system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_socket_systemd_journal_remote_disabled | default(true)
+    | bool)
 - block:
   - name: Configure Firewalld to Restrict Loopback Traffic - Remediation is Applicable if firewalld Service is Running
     block:
@@ -22155,6 +22169,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''usb-storage'' is disabled" raised an error (module or templating) and was skipped;
         continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_kernel_module_usb_storage_disabled | default(true)
+    | bool)
 - block:
   - name: Ensure kernel module 'usb-storage' is blacklisted
     ansible.builtin.lineinfile:
@@ -22186,6 +22202,8 @@
     ansible.builtin.debug:
       msg: 'StigForge: "Ensure kernel module ''usb-storage'' is blacklisted" raised an error (module or templating) and was
         skipped; continuing so later rules still run. OpenSCAP evaluates the resulting system state independently.'
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_kernel_module_usb_storage_disabled | default(true)
+    | bool)
 - block:
   - name: 'Add nodev Option to /dev/shm: Check information associated to mountpoint'
     ansible.builtin.command: findmnt  '/dev/shm'

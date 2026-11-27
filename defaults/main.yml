@@ -3,35 +3,105 @@
 stigforge_role: rhel9_cis
 stigforge_profile: cis-l1
 stigforge_rules_enabled: true
+stigforge_strict: false
 stigforge_min_score: 90
 stigforge_ssg_datastream: ssg-rhel9-ds.xml
 stigforge_ssg_profile: xccdf_org.ssgproject.content_profile_cis_server_l1
 inactivity_timeout_value: '900'
-var_screensaver_lock_delay: '5'
-var_sudo_logfile: /var/log/sudo.log
-var_sudo_timestamp_timeout: '15'
-var_authselect_profile: sssd
+rhel9cis__ssg_default_var_screensaver_lock_delay: '5'
+rhel9cis_var_screensaver_lock_delay: >-
+  {{ var_screensaver_lock_delay
+  | default(rhel9cis__ssg_default_var_screensaver_lock_delay) }}
+rhel9cis__ssg_default_var_sudo_logfile: /var/log/sudo.log
+rhel9cis_var_sudo_logfile: >-
+  {{ var_sudo_logfile
+  | default(rhel9cis__ssg_default_var_sudo_logfile) }}
+rhel9cis__ssg_default_var_sudo_timestamp_timeout: '15'
+rhel9cis_var_sudo_timestamp_timeout: >-
+  {{ var_sudo_timestamp_timeout
+  | default(rhel9cis__ssg_default_var_sudo_timestamp_timeout) }}
+rhel9cis__ssg_default_var_authselect_profile: sssd
+rhel9cis_var_authselect_profile: >-
+  {{ var_authselect_profile
+  | default(rhel9cis__ssg_default_var_authselect_profile) }}
 cis_banner_text: Authorized users only. All activity may be monitored and reported.
 dconf_login_banner_contents: Authorized uses only. All activity may be monitored and reported.
-var_password_pam_remember: '24'
-var_password_pam_remember_control_flag: requisite,required
-var_accounts_passwords_pam_faillock_deny: '5'
-var_accounts_passwords_pam_faillock_unlock_time: '900'
-var_password_pam_dictcheck: '1'
-var_password_pam_difok: '2'
-var_password_pam_maxrepeat: '3'
-var_password_pam_maxsequence: '3'
-var_password_pam_minclass: '4'
-var_password_pam_minlen: '14'
-var_password_hashing_algorithm_pam: sha512
-var_password_hashing_algorithm: SHA512
-var_account_disable_post_pw_expiration: '45'
-var_accounts_maximum_age_login_defs: '365'
-var_accounts_password_warn_age_login_defs: '7'
-var_pam_wheel_group_for_su: sugroup
-var_accounts_tmout: '900'
-var_user_initialization_files_regex: ^\.[\w\- ]+$
-var_accounts_user_umask: '027'
+rhel9cis__ssg_default_var_password_pam_remember: '24'
+rhel9cis_var_password_pam_remember: >-
+  {{ var_password_pam_remember
+  | default(rhel9cis__ssg_default_var_password_pam_remember) }}
+rhel9cis__ssg_default_var_password_pam_remember_control_flag: requisite,required
+rhel9cis_var_password_pam_remember_control_flag: >-
+  {{ var_password_pam_remember_control_flag
+  | default(rhel9cis__ssg_default_var_password_pam_remember_control_flag) }}
+rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_deny: '5'
+rhel9cis_var_accounts_passwords_pam_faillock_deny: >-
+  {{ var_accounts_passwords_pam_faillock_deny
+  | default(rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_deny) }}
+rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_unlock_time: '900'
+rhel9cis_var_accounts_passwords_pam_faillock_unlock_time: >-
+  {{ var_accounts_passwords_pam_faillock_unlock_time
+  | default(rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_unlock_time) }}
+rhel9cis__ssg_default_var_password_pam_dictcheck: '1'
+rhel9cis_var_password_pam_dictcheck: >-
+  {{ var_password_pam_dictcheck
+  | default(rhel9cis__ssg_default_var_password_pam_dictcheck) }}
+rhel9cis__ssg_default_var_password_pam_difok: '2'
+rhel9cis_var_password_pam_difok: >-
+  {{ var_password_pam_difok
+  | default(rhel9cis__ssg_default_var_password_pam_difok) }}
+rhel9cis__ssg_default_var_password_pam_maxrepeat: '3'
+rhel9cis_var_password_pam_maxrepeat: >-
+  {{ var_password_pam_maxrepeat
+  | default(rhel9cis__ssg_default_var_password_pam_maxrepeat) }}
+rhel9cis__ssg_default_var_password_pam_maxsequence: '3'
+rhel9cis_var_password_pam_maxsequence: >-
+  {{ var_password_pam_maxsequence
+  | default(rhel9cis__ssg_default_var_password_pam_maxsequence) }}
+rhel9cis__ssg_default_var_password_pam_minclass: '4'
+rhel9cis_var_password_pam_minclass: >-
+  {{ var_password_pam_minclass
+  | default(rhel9cis__ssg_default_var_password_pam_minclass) }}
+rhel9cis__ssg_default_var_password_pam_minlen: '14'
+rhel9cis_var_password_pam_minlen: >-
+  {{ var_password_pam_minlen
+  | default(rhel9cis__ssg_default_var_password_pam_minlen) }}
+rhel9cis__ssg_default_var_password_hashing_algorithm_pam: sha512
+rhel9cis_var_password_hashing_algorithm_pam: >-
+  {{ var_password_hashing_algorithm_pam
+  | default(rhel9cis__ssg_default_var_password_hashing_algorithm_pam) }}
+rhel9cis__ssg_default_var_password_hashing_algorithm: SHA512
+rhel9cis_var_password_hashing_algorithm: >-
+  {{ var_password_hashing_algorithm
+  | default(rhel9cis__ssg_default_var_password_hashing_algorithm) }}
+rhel9cis__ssg_default_var_account_disable_post_pw_expiration: '45'
+rhel9cis_var_account_disable_post_pw_expiration: >-
+  {{ var_account_disable_post_pw_expiration
+  | default(rhel9cis__ssg_default_var_account_disable_post_pw_expiration) }}
+rhel9cis__ssg_default_var_accounts_maximum_age_login_defs: '365'
+rhel9cis_var_accounts_maximum_age_login_defs: >-
+  {{ var_accounts_maximum_age_login_defs
+  | default(rhel9cis__ssg_default_var_accounts_maximum_age_login_defs) }}
+rhel9cis__ssg_default_var_accounts_password_warn_age_login_defs: '7'
+rhel9cis_var_accounts_password_warn_age_login_defs: >-
+  {{ var_accounts_password_warn_age_login_defs
+  | default(rhel9cis__ssg_default_var_accounts_password_warn_age_login_defs) }}
+rhel9cis__ssg_default_var_pam_wheel_group_for_su: sugroup
+rhel9cis_var_pam_wheel_group_for_su: >-
+  {{ var_pam_wheel_group_for_su
+  | default(rhel9cis__ssg_default_var_pam_wheel_group_for_su) }}
+rhel9cis__ssg_default_var_accounts_tmout: '900'
+rhel9cis_var_accounts_tmout: >-
+  {{ var_accounts_tmout
+  | default(rhel9cis__ssg_default_var_accounts_tmout) }}
+rhel9cis__ssg_default_var_user_initialization_files_regex: ^\.[\w\- ]+$
+rhel9cis_var_user_initialization_files_regex: >-
+  {{ var_user_initialization_files_regex
+  | default(rhel9cis__ssg_default_var_user_initialization_files_regex) }}
+rhel9cis__ssg_default_var_accounts_user_umask: '027'
+rhel9cis_var_accounts_user_umask: >-
+  {{ var_accounts_user_umask
+  | default(rhel9cis__ssg_default_var_accounts_user_umask) }}
 sysctl_net_ipv6_conf_all_accept_ra_value: '0'
 sysctl_net_ipv6_conf_all_accept_redirects_value: '0'
 sysctl_net_ipv6_conf_all_accept_source_route_value: '0'
@@ -52,26 +122,80 @@ sysctl_net_ipv4_conf_default_secure_redirects_value: '0'
 sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value: '1'
 sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value: '1'
 sysctl_net_ipv4_tcp_syncookies_value: '1'
-var_selinux_policy_name: targeted
-var_postfix_inet_interfaces: loopback-only
-var_multiple_time_servers: 0.rhel.pool.ntp.org,1.rhel.pool.ntp.org,2.rhel.pool.ntp.org,3.rhel.pool.ntp.org
-var_sshd_set_keepalive: '1'
+rhel9cis__ssg_default_var_selinux_policy_name: targeted
+rhel9cis_var_selinux_policy_name: >-
+  {{ var_selinux_policy_name
+  | default(rhel9cis__ssg_default_var_selinux_policy_name) }}
+rhel9cis__ssg_default_var_postfix_inet_interfaces: loopback-only
+rhel9cis_var_postfix_inet_interfaces: >-
+  {{ var_postfix_inet_interfaces
+  | default(rhel9cis__ssg_default_var_postfix_inet_interfaces) }}
+rhel9cis__ssg_default_var_multiple_time_servers: 0.rhel.pool.ntp.org,1.rhel.pool.ntp.org,2.rhel.pool.ntp.org,3.rhel.pool.ntp.org
+rhel9cis_var_multiple_time_servers: >-
+  {{ var_multiple_time_servers
+  | default(rhel9cis__ssg_default_var_multiple_time_servers) }}
+rhel9cis__ssg_default_var_sshd_set_keepalive: '1'
+rhel9cis_var_sshd_set_keepalive: >-
+  {{ var_sshd_set_keepalive
+  | default(rhel9cis__ssg_default_var_sshd_set_keepalive) }}
 sshd_idle_timeout_value: '300'
-var_sshd_set_login_grace_time: '60'
+rhel9cis__ssg_default_var_sshd_set_login_grace_time: '60'
+rhel9cis_var_sshd_set_login_grace_time: >-
+  {{ var_sshd_set_login_grace_time
+  | default(rhel9cis__ssg_default_var_sshd_set_login_grace_time) }}
 sshd_max_auth_tries_value: '4'
-var_sshd_max_sessions: '10'
-var_sshd_set_maxstartups: 10:30:60
-var_accounts_minimum_age_login_defs: '1'
-var_selinux_state: enforcing
-var_audit_backlog_limit: '8192'
-var_accounts_passwords_pam_faillock_dir: /var/run/faillock
-var_auditd_disk_error_action: syslog|single|halt
-var_auditd_disk_full_action: halt|single
-var_auditd_action_mail_acct: root
-var_auditd_admin_space_left_action: single|halt
-var_auditd_max_log_file: '6'
-var_auditd_max_log_file_action: keep_logs
-var_auditd_space_left_action: email|exec|single|halt
+rhel9cis__ssg_default_var_sshd_max_sessions: '10'
+rhel9cis_var_sshd_max_sessions: >-
+  {{ var_sshd_max_sessions
+  | default(rhel9cis__ssg_default_var_sshd_max_sessions) }}
+rhel9cis__ssg_default_var_sshd_set_maxstartups: 10:30:60
+rhel9cis_var_sshd_set_maxstartups: >-
+  {{ var_sshd_set_maxstartups
+  | default(rhel9cis__ssg_default_var_sshd_set_maxstartups) }}
+rhel9cis__ssg_default_var_accounts_minimum_age_login_defs: '1'
+rhel9cis_var_accounts_minimum_age_login_defs: >-
+  {{ var_accounts_minimum_age_login_defs
+  | default(rhel9cis__ssg_default_var_accounts_minimum_age_login_defs) }}
+rhel9cis__ssg_default_var_selinux_state: enforcing
+rhel9cis_var_selinux_state: >-
+  {{ var_selinux_state
+  | default(rhel9cis__ssg_default_var_selinux_state) }}
+rhel9cis__ssg_default_var_audit_backlog_limit: '8192'
+rhel9cis_var_audit_backlog_limit: >-
+  {{ var_audit_backlog_limit
+  | default(rhel9cis__ssg_default_var_audit_backlog_limit) }}
+rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_dir: /var/run/faillock
+rhel9cis_var_accounts_passwords_pam_faillock_dir: >-
+  {{ var_accounts_passwords_pam_faillock_dir
+  | default(rhel9cis__ssg_default_var_accounts_passwords_pam_faillock_dir) }}
+rhel9cis__ssg_default_var_auditd_disk_error_action: syslog|single|halt
+rhel9cis_var_auditd_disk_error_action: >-
+  {{ var_auditd_disk_error_action
+  | default(rhel9cis__ssg_default_var_auditd_disk_error_action) }}
+rhel9cis__ssg_default_var_auditd_disk_full_action: halt|single
+rhel9cis_var_auditd_disk_full_action: >-
+  {{ var_auditd_disk_full_action
+  | default(rhel9cis__ssg_default_var_auditd_disk_full_action) }}
+rhel9cis__ssg_default_var_auditd_action_mail_acct: root
+rhel9cis_var_auditd_action_mail_acct: >-
+  {{ var_auditd_action_mail_acct
+  | default(rhel9cis__ssg_default_var_auditd_action_mail_acct) }}
+rhel9cis__ssg_default_var_auditd_admin_space_left_action: single|halt
+rhel9cis_var_auditd_admin_space_left_action: >-
+  {{ var_auditd_admin_space_left_action
+  | default(rhel9cis__ssg_default_var_auditd_admin_space_left_action) }}
+rhel9cis__ssg_default_var_auditd_max_log_file: '6'
+rhel9cis_var_auditd_max_log_file: >-
+  {{ var_auditd_max_log_file
+  | default(rhel9cis__ssg_default_var_auditd_max_log_file) }}
+rhel9cis__ssg_default_var_auditd_max_log_file_action: keep_logs
+rhel9cis_var_auditd_max_log_file_action: >-
+  {{ var_auditd_max_log_file_action
+  | default(rhel9cis__ssg_default_var_auditd_max_log_file_action) }}
+rhel9cis__ssg_default_var_auditd_space_left_action: email|exec|single|halt
+rhel9cis_var_auditd_space_left_action: >-
+  {{ var_auditd_space_left_action
+  | default(rhel9cis__ssg_default_var_auditd_space_left_action) }}
 
 # Per-control toggles — set any var to false to skip that OpenSCAP rule's remediation.
 # Prefix: rhel9cis_<rule_id> · global kill-switch: stigforge_rules_enabled

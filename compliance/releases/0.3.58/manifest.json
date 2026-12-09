@@ -1,0 +1,9 @@
+{
+  "role": "rhel9_cis",
+  "version": "0.3.58",
+  "matrix_status": "green",
+  "factory_commit": "ab7b7de6fe91d560511106d6a6f31d184d0deca0",
+  "content_digest": "f4f6fef3b657bf9e0b0508bbb7b97c6fdd685726719bddec21e5d9af3ee0e289",
+  "container_verify": "removed-0017",
+  "compliance_evidence": "Not produced here. Container verify was removed because a container cannot evaluate most hardening rules. No OpenSCAP results ship with this release. A StigReady AMI build that pins this role version scores the image it builds."
+}

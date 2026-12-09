@@ -2,11 +2,20 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.3.58] - 2026-12-09
+
+### Changed
+- StigForge export refresh for `rhel9_cis` at `0.3.58`.
+
+
+### Provenance
+
+- Factory commit: `ab7b7de6fe91d560511106d6a6f31d184d0deca0`
+
 ## [0.3.57] - 2026-11-26
 
 ### Changed
 - StigForge export refresh for `rhel9_cis` at `0.3.57`.
-
 
 ### Provenance
 

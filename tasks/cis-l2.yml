@@ -63432,6 +63432,8 @@
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
 - name: Isolate rule failures | Ensure the group used by pam_wheel for su exists
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_use_pam_wheel_group_for_su | default(true)
+    | bool)
   block:
     - name: Ensure the group used by pam_wheel for su exists
       ansible.builtin.group:
@@ -63451,9 +63453,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Restrict su to the sugroup group with pam_wheel (use_pam_wheel_group_for_su)
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_use_pam_wheel_group_for_su | default(true)
     | bool)
-- name: Isolate rule failures | Restrict su to the sugroup group with pam_wheel (use_pam_wheel_group_for_su)
   block:
     - name: Restrict su to the sugroup group with pam_wheel (use_pam_wheel_group_for_su)
       ansible.builtin.lineinfile:
@@ -63476,9 +63478,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_use_pam_wheel_group_for_su | default(true)
-    | bool)
 - name: Isolate rule failures | Stop and disable rsyslog so journald is the only active logging service
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_ensure_journald_and_rsyslog_not_active_together
+    | default(true) | bool)
   block:
     - name: Stop and disable rsyslog so journald is the only active logging service
       ansible.builtin.systemd:
@@ -63500,9 +63502,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_ensure_journald_and_rsyslog_not_active_together
-    | default(true) | bool)
 - name: Isolate rule failures | Limit sshd user access by denying root by name (sshd_limit_user_access)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_sshd_limit_user_access | default(true)
+    | bool)
   block:
     - name: Limit sshd user access by denying root by name (sshd_limit_user_access)
       ansible.builtin.lineinfile:
@@ -63527,9 +63529,8 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_sshd_limit_user_access | default(true)
-    | bool)
 - name: Isolate rule failures | Ensure /etc/systemd/journald.conf exists with a [Journal] section (journald_storage)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_storage | default(true) | bool)
   block:
     - name: Ensure /etc/systemd/journald.conf exists with a [Journal] section (journald_storage)
       ansible.builtin.copy:
@@ -63555,8 +63556,8 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_storage | default(true) | bool)
 - name: Isolate rule failures | Set journald Compress=yes in journald.conf (journald_compress)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_compress | default(true) | bool)
   block:
     - name: Set journald Compress=yes in journald.conf (journald_compress)
       ansible.builtin.lineinfile:
@@ -63579,8 +63580,8 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_compress | default(true) | bool)
 - name: Isolate rule failures | Set journald Storage=persistent in journald.conf (journald_storage)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_storage | default(true) | bool)
   block:
     - name: Set journald Storage=persistent in journald.conf (journald_storage)
       ansible.builtin.lineinfile:
@@ -63603,8 +63604,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_journald_storage | default(true) | bool)
 - name: Isolate rule failures | Run chronyd as the chrony user (chronyd_run_as_chrony_user)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_chronyd_run_as_chrony_user | default(true)
+    | bool)
   block:
     - name: Run chronyd as the chrony user (chronyd_run_as_chrony_user)
       ansible.builtin.lineinfile:
@@ -63627,9 +63629,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_chronyd_run_as_chrony_user | default(true)
-    | bool)
 - name: Isolate rule failures | Remove the rsync package (package_rsync_removed, AlmaLinux 9 CIS)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_rsync_removed | default(true) |
+    bool)
   block:
     - name: Remove the rsync package (package_rsync_removed, AlmaLinux 9 CIS)
       ansible.builtin.package:
@@ -63650,10 +63652,10 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_package_rsync_removed | default(true) |
-    bool)
 - name: Isolate rule failures | AIDE audit tools carry the selinux attribute (aide_check_audit_tools, AlmaLinux
     9 CIS)
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_aide_check_audit_tools | default(true)
+    | bool)
   block:
     - name: AIDE audit tools carry the selinux attribute (aide_check_audit_tools, AlmaLinux 9 CIS)
       ansible.builtin.lineinfile:
@@ -63684,9 +63686,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_aide_check_audit_tools | default(true)
-    | bool)
 - name: Isolate rule failures | Find the sshd drop-in configuration files
+  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_file_permissions_sshd_drop_in_config |
+    default(true) | bool)
   block:
     - name: Find the sshd drop-in configuration files
       ansible.builtin.find:
@@ -63707,9 +63709,9 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
+- name: Isolate rule failures | Set sshd drop-in files to 0600 root:root (file_permissions_sshd_drop_in_config)
   when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_file_permissions_sshd_drop_in_config |
     default(true) | bool)
-- name: Isolate rule failures | Set sshd drop-in files to 0600 root:root (file_permissions_sshd_drop_in_config)
   block:
     - name: Set sshd drop-in files to 0600 root:root (file_permissions_sshd_drop_in_config)
       ansible.builtin.file:
@@ -63732,8 +63734,6 @@
         stigforge_failed_rules: '{{ (stigforge_failed_rules | default([])) + [(ansible_failed_task.name | default(''unnamed
           task'')) ~ '': '' ~ (([ansible_failed_result.msg | default('''') | string, ansible_failed_result.stderr
           | default('''') | string] | select | join('' | '')) or ''failed with no error message'')[:300]] }}'
-  when: (stigforge_rules_enabled | default(true) | bool) and (rhel9cis_file_permissions_sshd_drop_in_config |
-    default(true) | bool)
 - name: Isolate rule failures | Product hardening | Find shell init files in the systemd-journal-remote home
   block:
     - name: Product hardening | Find shell init files in the systemd-journal-remote home

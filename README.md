@@ -2,7 +2,7 @@
 
 **Ansible hardening role** for **RHEL 9**, generated from the CIS Red Hat Enterprise Linux 9 Benchmark profiles (v2.0.0) in ComplianceAsCode SSG 0.1.82. SSG 0.1.82 implements v2.0.0 of this benchmark. The publisher may have released a newer version, and this role follows ComplianceAsCode, not the publisher's current release.
 
-Part of StigForge, StigReady's public Ansible roles. Role **`rhel9_cis`** · release **`0.3.57`**.
+Part of StigForge, StigReady's public Ansible roles. Role **`rhel9_cis`** · release **`0.3.58`**.
 
 ## Before you run this role
 
@@ -90,6 +90,12 @@ StigReady images are built from `cis-l1` and `cis-l2` only; no StigReady image i
 This repository root **is** the Ansible role (Galaxy-style layout). Release metadata and the
 scoring helper live under `compliance/` and are not loaded when the role runs.
 
+From **Ansible Galaxy** (namespace `stigready`):
+
+```bash
+ansible-galaxy role install stigready.rhel9_cis,0.3.58
+```
+
 From **GitHub** (public):
 
 ```yaml
@@ -97,7 +103,7 @@ From **GitHub** (public):
 roles:
   - src: https://github.com/stigready/rhel9-cis
     scm: git
-    version: v0.3.57   # or an immutable commit SHA
+    version: v0.3.58   # or an immutable commit SHA
     name: rhel9_cis
 ```
 
@@ -110,7 +116,7 @@ ansible-playbook -i inventory site.yml   # role: rhel9_cis
 
 This release carries no per-role OpenSCAP score, and no OpenSCAP results ship with it. A container
 cannot evaluate most hardening rules, so the role is not scored here. To score a host you hardened
-with it, see *Score it yourself*. `compliance/releases/0.3.57/manifest.json` records this.
+with it, see *Score it yourself*. `compliance/releases/0.3.58/manifest.json` records this.
 
 ## Exceptions (excluded from the score gate)
 
